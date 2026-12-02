@@ -1,188 +1,240 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لمريم ❤️</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;font-family:'Cairo',sans-serif;background:radial-gradient(ellipse at bottom,#2a0d3d 0%,#0a0217 55%,#000 100%)}
-canvas{position:fixed;inset:0;display:block}
-.shoot{position:fixed;width:140px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;transform:rotate(-35deg);animation:shoot 1.2s linear forwards;pointer-events:none}
-@keyframes shoot{from{opacity:1;translate:0 0}to{opacity:0;translate:-500px 350px}}
-#start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;cursor:pointer;transition:opacity 1s}
-#start .env{font-size:80px;animation:beat 1.4s infinite}
-@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.15)}}
-#start p{color:#ffd6e8;font-size:1.3rem;margin-top:14px;text-shadow:0 0 12px #ff4f9a}
-#cap{position:fixed;bottom:11%;width:100%;padding:0 20px;text-align:center;color:#ffe3f0;font-family:'Aref Ruqaa',serif;font-size:1.9rem;text-shadow:0 0 18px #ff4f9a;opacity:0;transition:opacity 1s;pointer-events:none}
-#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1.5s;z-index:5}
-#msg .box{max-height:82vh;overflow-y:auto;pointer-events:auto;max-width:350px;margin:20px;padding:26px 22px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,182,213,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;text-align:center;line-height:2;font-size:1.05rem;box-shadow:0 0 40px rgba(255,79,154,.3)}
-#msg .name{font-family:'Aref Ruqaa',serif;font-size:2rem;color:#ff8ac0;text-shadow:0 0 15px #ff4f9a;margin-bottom:8px}
-#txt{white-space:pre-line;min-height:200px}
-#again{margin-top:16px;background:none;border:1px solid #ff8ac0;color:#ff8ac0;border-radius:20px;padding:6px 18px;font-family:inherit;font-size:.95rem;opacity:0;transition:opacity 1s;cursor:pointer}
-</style>
-</head>
-<body>
-<div id="start"><div class="env">💌</div><p>عندك مفاجأة.. دوسي هنا</p></div>
-<div id="cap"></div>
-<div id="msg"><div class="box"><div class="name">مريومة ❤️</div><div id="txt"></div><button id="again" onclick="location.reload()">شوفيها تاني ✨</button></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1754 1240" width="297mm" height="210mm">
+  <defs>
+    <style>
+      .ar{font-family:'Cairo','Tajawal',Arial,sans-serif;font-size:15px;font-weight:700;fill:#0F2E2C;text-anchor:end}
+      .en{font-family:'Montserrat','Poppins',Arial,sans-serif;font-size:9.5px;font-weight:700;fill:#0F2E2C;letter-spacing:.3px;text-anchor:end}
+      .nt{font-family:'Cairo','Tajawal',Arial,sans-serif;font-size:9.5px;font-weight:600;fill:#1F4F4B;text-anchor:end}
+      .kc{font-family:'Montserrat',Arial,sans-serif;font-size:11.5px;font-weight:800;fill:#0F2E2C;text-anchor:middle}
+      .ka{font-family:'Cairo',Arial,sans-serif;font-size:8.5px;font-weight:700;fill:#0F2E2C;text-anchor:middle}
+      .pr{font-family:'Montserrat',Arial,sans-serif;font-size:24px;font-weight:900;fill:#0F2E2C}
+      .ha{font-family:'Cairo','Tajawal',Arial,sans-serif;font-size:19px;font-weight:800;fill:#0F2E2C;text-anchor:end}
+      .he{font-family:'Montserrat',Arial,sans-serif;font-size:15px;font-weight:800;fill:#0F2E2C}
+      .ct{font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:700;fill:#0F2E2C}
+      .cta{font-family:'Cairo',Arial,sans-serif;font-size:14px;font-weight:700;fill:#0F2E2C;text-anchor:end}
+    </style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,1000);
-camera.position.z=innerWidth<700?80:60;
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setClearColor(0,0);
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-document.body.prepend(renderer.domElement);
-const visW=()=>2*camera.position.z*Math.tan(Math.PI/6)*camera.aspect;
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4AAEA4"/><stop offset="1" stop-color="#6FCBC0"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#FFC23D"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#FFFFFF" fill-opacity=".13"/>
+    </pattern>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0B3B38" flood-opacity=".2"/>
+    </filter>
 
-function glowDot(){
-  const c=document.createElement('canvas');c.width=c.height=64;
-  const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);
-  r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');
-  g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);
-}
-const tex=glowDot(),N=7000,tmp=new THREE.Color();
+    <symbol id="sar" viewBox="0 0 1124.14 1256.39">
+      <path fill="#0F2E2C" d="M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z"/>
+      <path fill="#0F2E2C" d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"/>
+    </symbol>
+    <symbol id="flame" viewBox="0 0 16 20">
+      <path d="M8 0c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-2.5 1.2-4.3 2.6-5.6.2 2 1 3.2 2.2 3.6C6.2 7 6.6 3.5 8 0z" fill="#F0641E"/>
+    </symbol>
 
-const pos=new Float32Array(N*3),col=new Float32Array(N*3),vel=new Float32Array(N*3);
-const cloud=new Float32Array(N*3),cloudC=new Float32Array(N*3);
-for(let i=0;i<N*3;i++){cloud[i]=(Math.random()-.5)*160;pos[i]=cloud[i];cloudC[i]=.5;col[i]=.5}
-const geo=new THREE.BufferGeometry();
-geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-geo.setAttribute('color',new THREE.BufferAttribute(col,3));
-const mat=new THREE.PointsMaterial({size:.75,map:tex,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
-const group=new THREE.Group(),pts=new THREE.Points(geo,mat);
-group.add(pts);scene.add(group);
+    <!-- Meal row (48px) -->
+    <g id="meal">
+      <line x1="18" y1="0" x2="382" y2="0" stroke="#FFFFFF" stroke-opacity=".45" stroke-dasharray="3 4"/>
+      <rect x="106" y="9" width="86" height="30" rx="15" fill="url(#accent)" filter="url(#soft)"/>
+      <use xlink:href="#flame" x="113" y="16" width="12" height="16"/>
+      <text class="ka" x="160" y="34">كالوري</text>
+      <use xlink:href="#sar" x="16" y="16" width="14" height="16"/>
+      <text class="nt" x="382" y="42">تشمل: 150غ بروتين + 200غ كارب</text>
+    </g>
+    <!-- Item row (46px) -->
+    <g id="item">
+      <line x1="18" y1="0" x2="382" y2="0" stroke="#FFFFFF" stroke-opacity=".45" stroke-dasharray="3 4"/>
+      <rect x="106" y="8" width="86" height="30" rx="15" fill="url(#accent)" filter="url(#soft)"/>
+      <use xlink:href="#flame" x="113" y="15" width="12" height="16"/>
+      <text class="ka" x="160" y="33">كالوري</text>
+      <use xlink:href="#sar" x="16" y="15" width="14" height="16"/>
+    </g>
+    <!-- Add-on row (46px) -->
+    <g id="add">
+      <line x1="18" y1="0" x2="382" y2="0" stroke="#FFFFFF" stroke-opacity=".45" stroke-dasharray="3 4"/>
+      <rect x="106" y="8" width="86" height="30" rx="15" fill="url(#accent)" filter="url(#soft)"/>
+      <text class="kc" x="149" y="28">+50 g</text>
+      <use xlink:href="#sar" x="16" y="15" width="14" height="16"/>
+    </g>
+    <!-- Header pill inside card -->
+    <rect id="hp" x="12" y="12" width="376" height="42" rx="21" fill="url(#accent)"/>
+  </defs>
 
-const S=1500,sp=new Float32Array(S*3);
-for(let i=0;i<S*3;i++)sp[i]=(Math.random()-.5)*400;
-const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
-const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:.6,map:tex,color:'#ffe0f0',transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));
-scene.add(stars);
+  <!-- ===== BACKGROUND ===== -->
+  <rect width="1754" height="1240" fill="url(#bg)"/>
+  <rect width="1754" height="1240" fill="url(#dots)"/>
+  <circle cx="0" cy="0" r="300" fill="#FFFFFF" fill-opacity=".08"/>
+  <circle cx="1754" cy="1240" r="340" fill="#FFFFFF" fill-opacity=".08"/>
+  <circle cx="1754" cy="0" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="0" cy="1240" r="200" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2"/>
 
-function galaxy(){
-  const P=new Float32Array(N*3),C=new Float32Array(N*3),R=Math.min(visW()*.5,40);
-  const ci=new THREE.Color('#ffe1b3'),cm=new THREE.Color('#ff4f9a'),co=new THREE.Color('#6a5cff');
-  for(let i=0;i<N;i++){
-    const k=Math.pow(Math.random(),1.5),r=k*R,a=(i%3)*2*Math.PI/3+k*5,sc=R*.12*(1-k*.5);
-    P[i*3]=Math.cos(a)*r+(Math.random()-.5)*sc;
-    P[i*3+1]=(Math.random()-.5)*2*(1-k);
-    P[i*3+2]=Math.sin(a)*r+(Math.random()-.5)*sc;
-    k<.5?tmp.copy(ci).lerp(cm,k*2):tmp.copy(cm).lerp(co,(k-.5)*2);
-    C[i*3]=tmp.r;C[i*3+1]=tmp.g;C[i*3+2]=tmp.b;
-  }
-  return {P,C,kind:'galaxy'};
-}
-function heart(){
-  const P=new Float32Array(N*3),C=new Float32Array(N*3),s0=Math.min(1,visW()*.85/34);
-  const c1=new THREE.Color('#ff2d7a'),c2=new THREE.Color('#c77dff');
-  for(let i=0;i<N;i++){
-    const t=Math.random()*Math.PI*2,s=Math.pow(Math.random(),.35);
-    P[i*3]=16*Math.pow(Math.sin(t),3)*s*s0;
-    P[i*3+1]=((13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s+2)*s0;
-    P[i*3+2]=(Math.random()-.5)*10*Math.sqrt(Math.max(0,1-s*s*.9))*s0;
-    tmp.copy(c1).lerp(c2,Math.random()*.7);
-    C[i*3]=tmp.r;C[i*3+1]=tmp.g;C[i*3+2]=tmp.b;
-  }
-  return {P,C,kind:'heart'};
-}
-function word(str){
-  const W=1200,H=500,c=document.createElement('canvas');c.width=W;c.height=H;
-  const g=c.getContext('2d');
-  g.fillStyle='#fff';g.font='700 300px "Aref Ruqaa"';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';
-  g.fillText(str,W/2,H/2);
-  const tw=g.measureText(str).width,d=g.getImageData(0,0,W,H).data,list=[];
-  for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3)if(d[(y*W+x)*4+3]>128)list.push(x,y);
-  const sc=Math.min(visW()*.85,55)/tw,P=new Float32Array(N*3),C=new Float32Array(N*3);
-  const pink=new THREE.Color('#ff6fb0'),white=new THREE.Color('#fff0f7'),n=list.length/2;
-  for(let i=0;i<N;i++){
-    const j=Math.floor(Math.random()*n)*2;
-    P[i*3]=(list[j]-W/2)*sc+(Math.random()-.5)*.3;
-    P[i*3+1]=-(list[j+1]-H/2)*sc+(Math.random()-.5)*.3;
-    P[i*3+2]=(Math.random()-.5)*3;
-    tmp.copy(pink).lerp(white,Math.random()*.6);
-    C[i*3]=tmp.r;C[i*3+1]=tmp.g;C[i*3+2]=tmp.b;
-  }
-  return {P,C,kind:'text'};
-}
+  <!-- ===== HEADER (logo centered) ===== -->
+  <text x="877" y="104" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="86" font-weight="900" fill="#0F2E2C" letter-spacing="3">CALBRO</text>
+  <line x1="700" y1="138" x2="800" y2="138" stroke="#0F2E2C" stroke-width="2"/>
+  <line x1="954" y1="138" x2="1054" y2="138" stroke="#0F2E2C" stroke-width="2"/>
+  <text x="877" y="148" text-anchor="middle" font-family="'Cairo',Arial,sans-serif" font-size="30" font-weight="800" fill="#0F2E2C">كالبرو</text>
+  <rect x="597" y="160" width="560" height="28" rx="14" fill="#FFFFFF" fill-opacity=".3"/>
+  <text x="877" y="179" text-anchor="middle" font-family="'Cairo','Montserrat',Arial,sans-serif" font-size="13" font-weight="700" fill="#0F2E2C">منيو الأكل الصحي للرياضيين  ·  HEALTHY MEALS FOR ATHLETES</text>
 
-let tP=cloud,tC=cloudC,kind='idle',burst=false,ang=0,angVel=.1,my=0;
-const clock=new THREE.Clock();
-addEventListener('pointermove',e=>{my=e.clientY/innerHeight-.5});
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const cap=document.getElementById('cap');
-async function caption(t){cap.style.opacity=0;await wait(700);cap.textContent=t;cap.style.opacity=1}
+  <!-- Header stamps -->
+  <g transform="translate(170 100)">
+    <circle r="62" fill="url(#accent)" filter="url(#soft)"/>
+    <circle r="52" fill="none" stroke="#0F2E2C" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text y="-6" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="26" font-weight="900" fill="#0F2E2C">100%</text>
+    <text y="14" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="11" font-weight="800" fill="#0F2E2C" letter-spacing="2">HEALTHY</text>
+    <text y="33" text-anchor="middle" font-family="'Cairo',Arial,sans-serif" font-size="12" font-weight="800" fill="#0F2E2C">صحي 100%</text>
+  </g>
+  <g transform="translate(1584 100)">
+    <circle r="62" fill="url(#accent)" filter="url(#soft)"/>
+    <circle r="52" fill="none" stroke="#0F2E2C" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text y="-6" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="22" font-weight="900" fill="#0F2E2C">FRESH</text>
+    <text y="14" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="11" font-weight="800" fill="#0F2E2C" letter-spacing="2">DAILY</text>
+    <text y="33" text-anchor="middle" font-family="'Cairo',Arial,sans-serif" font-size="12" font-weight="800" fill="#0F2E2C">طازج يومياً</text>
+  </g>
 
-async function begin(){
-  const st=document.getElementById('start');
-  st.onclick=null;st.style.opacity=0;setTimeout(()=>st.remove(),1000);
-  try{await document.fonts.load('700 100px "Aref Ruqaa"')}catch(e){}
-  const steps=[[galaxy(),'في وسط الكون ده كله...'],[word('مريم'),'في نجمة واحدة بس منوّرة دنيتي'],[heart(),'وساكنة في قلبي'],[word('بحبك'),'ومهما بعدت المسافة 🤍']];
-  for(const [s,t] of steps){tP=s.P;tC=s.C;kind=s.kind;caption(t);await wait(5500)}
-  cap.style.opacity=0;
-  for(let i=0;i<N;i++){
-    const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2],l=Math.hypot(x,y,z)||1,s=.6+Math.random()*1.4;
-    vel[i*3]=x/l*s+(Math.random()-.5)*.6;vel[i*3+1]=y/l*s+(Math.random()-.5)*.6;vel[i*3+2]=z/l*s+(Math.random()-.5)*.6;
-  }
-  burst=true;
-  await wait(1300);
-  document.getElementById('msg').style.opacity=1;
-  typeIt();
-}
-document.getElementById('start').onclick=begin;
+  <!-- ================= COL 1 (RIGHT): PROTEIN MEALS ================= -->
+  <g transform="translate(1312 200)">
+    <rect width="400" height="940" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Protein Meals</text><text class="ha" x="370" y="40">وجبات البروتين</text>
+    <g transform="translate(0 64)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج ليمون</text><text class="en" x="382" y="29">LEMON CHICKEN</text><text class="kc" x="160" y="23">220 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 112)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج كزبرة</text><text class="en" x="382" y="29">CORIANDER CHICKEN</text><text class="kc" x="160" y="23">280 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 160)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج مشوي</text><text class="en" x="382" y="29">GRILLED CHICKEN</text><text class="kc" x="160" y="23">187 cal</text><text class="pr" x="34" y="32">22</text></g>
+    <g transform="translate(0 208)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج مشوي تندوري</text><text class="en" x="382" y="29">TANDOORI GRILLED CHICKEN</text><text class="kc" x="160" y="23">482 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 256)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج شيش طاووق</text><text class="en" x="382" y="29">SHISH TAWOOK</text><text class="kc" x="160" y="23">284 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 304)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج كاري ماسالا</text><text class="en" x="382" y="29">CHICKEN CURRY MASALA</text><text class="kc" x="160" y="23">284 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 352)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج فاهيتا</text><text class="en" x="382" y="29">CHICKEN FAJITA</text><text class="kc" x="160" y="23">280 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 400)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج 65</text><text class="en" x="382" y="29">CHICKEN 65</text><text class="kc" x="160" y="23">266 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 448)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج باتر تشيكن</text><text class="en" x="382" y="29">BUTTER CHICKEN</text><text class="kc" x="160" y="23">320 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 496)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج سبانخ</text><text class="en" x="382" y="29">SPINACH CHICKEN</text><text class="kc" x="160" y="23">287 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 544)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج بالبامية</text><text class="en" x="382" y="29">CHICKEN WITH OKRA</text><text class="kc" x="160" y="23">323 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 592)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج ملوخية</text><text class="en" x="382" y="29">CHICKEN MOLOKHIA</text><text class="kc" x="160" y="23">237 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 640)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج بالخضار</text><text class="en" x="382" y="29">CHICKEN WITH VEGETABLES</text><text class="kc" x="160" y="23">290 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 688)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج باربيكيو</text><text class="en" x="382" y="29">BBQ CHICKEN</text><text class="kc" x="160" y="23">396 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 736)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج بابريكاش</text><text class="en" x="382" y="29">CHICKEN PAPRIKASH</text><text class="kc" x="160" y="23">283 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 784)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج بالكريمة والزعتر</text><text class="en" x="382" y="29">CREAMY THYME CHICKEN</text><text class="kc" x="160" y="23">280 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 832)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج بيستو</text><text class="en" x="382" y="29">PESTO CHICKEN</text><text class="kc" x="160" y="23">301 cal</text><text class="pr" x="34" y="32">23</text></g>
+    <g transform="translate(0 880)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">دجاج رول</text><text class="en" x="382" y="29">CHICKEN ROLL</text><text class="kc" x="160" y="23">240 cal</text><text class="pr" x="34" y="32">23</text></g>
+  </g>
 
-const text=`عارف إن الأيام دي تقيلة عليكي، وإن الجبس مضايقك والقعدة في البيت خانقاكي، وعارف إني بعيد ومش قادر أكون جنبك، وده مضايقني أكتر منك.
+  <!-- ================= COL 2: SEAFOOD + BEEF + INFO ================= -->
+  <g transform="translate(888 200)">
+    <rect width="400" height="506" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Seafood</text><text class="ha" x="370" y="40">الأسماك</text>
+    <g transform="translate(0 64)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">سلمون مشوي</text><text class="en" x="382" y="29">GRILLED SALMON</text><text class="kc" x="160" y="23">345 cal</text><text class="pr" x="34" y="32">37</text></g>
+    <g transform="translate(0 112)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">سلمون ترياكي</text><text class="en" x="382" y="29">TERIYAKI SALMON</text><text class="kc" x="160" y="23">320 cal</text><text class="pr" x="34" y="32">37</text></g>
+    <g transform="translate(0 160)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">سلمون ليمون</text><text class="en" x="382" y="29">LEMON SALMON</text><text class="kc" x="160" y="23">390 cal</text><text class="pr" x="34" y="32">37</text></g>
+    <g transform="translate(0 208)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">سمك فيليه مشوي</text><text class="en" x="382" y="29">GRILLED FISH FILLET</text><text class="kc" x="160" y="23">247 cal</text><text class="pr" x="34" y="32">27</text></g>
+    <g transform="translate(0 256)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">سمك فيليه برياني</text><text class="en" x="382" y="29">BIRYANI FISH FILLET</text><text class="kc" x="160" y="23">310 cal</text><text class="pr" x="34" y="32">27</text></g>
+    <g transform="translate(0 304)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">فيليه بيتر ليمون</text><text class="en" x="382" y="29">LEMON BUTTER FILLET</text><text class="kc" x="160" y="23">275 cal</text><text class="pr" x="34" y="32">27</text></g>
+    <g transform="translate(0 352)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">ربيان إيطالي</text><text class="en" x="382" y="29">ITALIAN SHRIMP</text><text class="kc" x="160" y="23">265 cal</text><text class="pr" x="34" y="32">35</text></g>
+    <g transform="translate(0 400)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">ربيان صيني</text><text class="en" x="382" y="29">CHINESE SHRIMP</text><text class="kc" x="160" y="23">283 cal</text><text class="pr" x="34" y="32">35</text></g>
+    <g transform="translate(0 448)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">ربيان فاهيتا</text><text class="en" x="382" y="29">SHRIMP FAJITA</text><text class="kc" x="160" y="23">245 cal</text><text class="pr" x="34" y="32">35</text></g>
+  </g>
 
-بس ده وقت وهيعدي، وكل يوم بيقربنا من اليوم اللي هتفكي فيه الجبس وننزل نتمشى سوا، وأول خروجة عليا 😄
+  <g transform="translate(888 726)">
+    <rect width="400" height="266" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Beef Meals</text><text class="ha" x="370" y="40">اللحم</text>
+    <g transform="translate(0 64)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">ستيك باربيكيو</text><text class="en" x="382" y="29">BBQ STEAK</text><text class="kc" x="160" y="23">350 cal</text><text class="pr" x="34" y="32">33</text></g>
+    <g transform="translate(0 112)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">ستيك لحم إيطالي</text><text class="en" x="382" y="29">ITALIAN BEEF STEAK</text><text class="kc" x="160" y="23">307 cal</text><text class="pr" x="34" y="32">33</text></g>
+    <g transform="translate(0 160)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">بيكاتا لحم</text><text class="en" x="382" y="29">BEEF PICCATA</text><text class="kc" x="160" y="23">345 cal</text><text class="pr" x="34" y="32">33</text></g>
+    <g transform="translate(0 208)"><use xlink:href="#meal"/><text class="ar" x="382" y="17">أسترجانوف</text><text class="en" x="382" y="29">BEEF STROGANOFF</text><text class="kc" x="160" y="23">325 cal</text><text class="pr" x="34" y="32">33</text></g>
+  </g>
 
-ولحد ما اليوم ده ييجي، أنا معاكي في كل لحظة. لو زهقتي أو اتضايقتي كلميني، أنا موجود.
+  <!-- Info card: every meal includes -->
+  <g transform="translate(888 1012)">
+    <rect width="400" height="128" rx="22" fill="#0F2E2C"/>
+    <text x="200" y="34" text-anchor="middle" font-family="'Cairo','Montserrat',Arial,sans-serif" font-size="16" font-weight="800" fill="#FFD866">كل وجبة تشمل  ·  Every meal includes</text>
+    <g transform="translate(212 54)">
+      <rect width="172" height="56" rx="16" fill="url(#accent)"/>
+      <text x="86" y="25" text-anchor="middle" font-family="'Cairo',Arial,sans-serif" font-size="16" font-weight="800" fill="#0F2E2C">150غ بروتين</text>
+      <text x="86" y="44" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="11" font-weight="700" fill="#0F2E2C">150g PROTEIN</text>
+    </g>
+    <text x="200" y="90" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="22" font-weight="900" fill="#FFD866">+</text>
+    <g transform="translate(16 54)">
+      <rect width="172" height="56" rx="16" fill="url(#accent)"/>
+      <text x="86" y="25" text-anchor="middle" font-family="'Cairo',Arial,sans-serif" font-size="16" font-weight="800" fill="#0F2E2C">200غ كارب</text>
+      <text x="86" y="44" text-anchor="middle" font-family="'Montserrat',Arial,sans-serif" font-size="11" font-weight="700" fill="#0F2E2C">200g CARBS</text>
+    </g>
+  </g>
 
-ولا جبس ولا مسافة يغيروا حاجة، انتي أحلى حاجة في حياتي 🌸
+  <!-- ================= COL 3: SANDWICHES + SALADS + BURGERS ================= -->
+  <g transform="translate(464 200)">
+    <rect width="400" height="386" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Sandwiches</text><text class="ha" x="370" y="40">السندوتشات</text>
+    <g transform="translate(0 64)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">ساندوتش كودو</text><text class="en" x="382" y="36">KUDU SANDWICH</text><text class="kc" x="160" y="25">340 cal</text><text class="pr" x="34" y="34">15</text></g>
+    <g transform="translate(0 116)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">ساندوتش فاهيتا مكسيكي</text><text class="en" x="382" y="36">MEXICAN FAJITA SANDWICH</text><text class="kc" x="160" y="25">360 cal</text><text class="pr" x="34" y="34">15</text></g>
+    <g transform="translate(0 168)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">ساندوتش فيلي ستيك دجاج</text><text class="en" x="382" y="36">CHICKEN PHILLY STEAK</text><text class="kc" x="160" y="25">450 cal</text><text class="pr" x="34" y="34">17</text></g>
+    <g transform="translate(0 220)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">ساندوتش تورتيلا راب</text><text class="en" x="382" y="36">TORTILLA WRAP</text><text class="kc" x="160" y="25">220 cal</text><text class="pr" x="34" y="34">15</text></g>
+    <g transform="translate(0 272)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">ساندوتش فيلي ستيك لحم</text><text class="en" x="382" y="36">BEEF PHILLY STEAK</text><text class="kc" x="160" y="25">476 cal</text><text class="pr" x="34" y="34">24</text></g>
+    <g transform="translate(0 324)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">ساندوتش شاورما</text><text class="en" x="382" y="36">SHAWARMA SANDWICH</text><text class="kc" x="160" y="25">495 cal</text><text class="pr" x="34" y="34">13</text></g>
+  </g>
 
-خلي بالك من نفسك عشاني، وارتاحي، وسيبي الباقي عليا.
+  <g transform="translate(464 606)">
+    <rect width="400" height="334" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Salads</text><text class="ha" x="370" y="40">السلطات</text>
+    <g transform="translate(0 64)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">سلطة كالبرو</text><text class="en" x="382" y="36">CALBRO SALAD</text><text class="kc" x="160" y="25">137 cal</text><text class="pr" x="34" y="34">14</text></g>
+    <g transform="translate(0 116)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">سلطة روكا</text><text class="en" x="382" y="36">ROCCA SALAD</text><text class="kc" x="160" y="25">154 cal</text><text class="pr" x="34" y="34">9</text></g>
+    <g transform="translate(0 168)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">سلطة تبولة</text><text class="en" x="382" y="36">TABBOULEH</text><text class="kc" x="160" y="25">174 cal</text><text class="pr" x="34" y="34">7</text></g>
+    <g transform="translate(0 220)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">سلطة شمندر</text><text class="en" x="382" y="36">BEETROOT SALAD</text><text class="kc" x="160" y="25">148 cal</text><text class="pr" x="34" y="34">7</text></g>
+    <g transform="translate(0 272)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">سلطة خضراء</text><text class="en" x="382" y="36">GREEN SALAD</text><text class="kc" x="160" y="25">145 cal</text><text class="pr" x="34" y="34">7</text></g>
+  </g>
 
-بحبك جداً ❤️`;
-function typeIt(){
-  const ch=Array.from(text),el=document.getElementById('txt');let i=0;
-  const iv=setInterval(()=>{el.textContent=ch.slice(0,++i).join('');
-    if(i>=ch.length){clearInterval(iv);document.getElementById('again').style.opacity=1}},40);
-}
+  <g transform="translate(464 960)">
+    <rect width="400" height="180" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Burgers</text><text class="ha" x="370" y="40">البرجر</text>
+    <g transform="translate(0 64)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">برجر لحم</text><text class="en" x="382" y="36">BEEF BURGER</text><text class="kc" x="160" y="25">478 cal</text><text class="pr" x="34" y="34">24</text></g>
+    <g transform="translate(0 116)"><use xlink:href="#item" y="3"/><text class="ar" x="382" y="22">برجر دجاج مشوي</text><text class="en" x="382" y="36">GRILLED CHICKEN BURGER</text><text class="kc" x="160" y="25">360 cal</text><text class="pr" x="34" y="34">23</text></g>
+  </g>
 
-setInterval(()=>{
-  const s=document.createElement('div');s.className='shoot';
-  s.style.top=Math.random()*50+'vh';s.style.left=(40+Math.random()*70)+'vw';
-  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
-},2200);
+  <!-- ================= COL 4 (LEFT): DESSERTS + ADD-ONS + CONTACT ================= -->
+  <g transform="translate(40 200)">
+    <rect width="400" height="396" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Desserts</text><text class="ha" x="370" y="40">الحلويات</text>
+    <g transform="translate(0 64)"><use xlink:href="#item"/><text class="ar" x="382" y="19">بسكويت روكي رود بروتين</text><text class="en" x="382" y="33">ROCKY ROAD PROTEIN COOKIE</text><text class="kc" x="160" y="22">380 cal</text><text class="pr" x="34" y="31">9</text></g>
+    <g transform="translate(0 110)"><use xlink:href="#item"/><text class="ar" x="382" y="19">حلا أوريو</text><text class="en" x="382" y="33">OREO DESSERT</text><text class="kc" x="160" y="22">257 cal</text><text class="pr" x="34" y="31">10</text></g>
+    <g transform="translate(0 156)"><use xlink:href="#item"/><text class="ar" x="382" y="19">كيك أوريو</text><text class="en" x="382" y="33">OREO CAKE</text><text class="kc" x="160" y="22">315 cal</text><text class="pr" x="34" y="31">9</text></g>
+    <g transform="translate(0 202)"><use xlink:href="#item"/><text class="ar" x="382" y="19">كيك زعفران</text><text class="en" x="382" y="33">SAFFRON CAKE</text><text class="kc" x="160" y="22">220 cal</text><text class="pr" x="34" y="31">9</text></g>
+    <g transform="translate(0 248)"><use xlink:href="#item"/><text class="ar" x="382" y="19">أرز بالحليب</text><text class="en" x="382" y="33">RICE PUDDING</text><text class="kc" x="160" y="22">137 cal</text><text class="pr" x="34" y="31">9</text></g>
+    <g transform="translate(0 294)"><use xlink:href="#item"/><text class="ar" x="382" y="19">سنيكرز بروتين</text><text class="en" x="382" y="33">PROTEIN SNICKERS</text><text class="kc" x="160" y="22">335 cal</text><text class="pr" x="34" y="31">13</text></g>
+    <g transform="translate(0 340)"><use xlink:href="#item"/><text class="ar" x="382" y="19">براوني كيك</text><text class="en" x="382" y="33">BROWNIE CAKE</text><text class="kc" x="160" y="22">78 cal</text><text class="pr" x="34" y="31">5</text></g>
+  </g>
 
-function animate(){
-  requestAnimationFrame(animate);
-  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
-  const p=geo.attributes.position.array,c=geo.attributes.color.array;
-  const beat=kind==='heart'?1+.08*Math.pow(Math.abs(Math.sin(t*2)),6):1;
-  for(let i=0;i<N*3;i++){
-    if(!burst){p[i]+=(tP[i]*beat-p[i])*.045;c[i]+=(tC[i]-c[i])*.04}
-    else{p[i]+=vel[i];vel[i]*=.985}
-  }
-  if(burst&&mat.opacity>.25)mat.opacity-=.004;
-  geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true;
-  const spin={idle:.1,galaxy:.3,heart:.7,text:0}[kind];
-  angVel+=(spin-angVel)*.03;ang+=angVel*dt;
-  if(kind==='text'){const g=Math.round(ang/(2*Math.PI))*2*Math.PI+Math.sin(t*.8)*.25;ang+=(g-ang)*.04}
-  group.rotation.y=ang;
-  group.rotation.x+=((kind==='galaxy'?.9:0)+my*.3-group.rotation.x)*.04;
-  stars.rotation.y=t*.02;
-  renderer.render(scene,camera);
-}
-animate();
+  <g transform="translate(40 616)">
+    <rect width="400" height="334" rx="22" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-opacity=".5"/>
+    <use xlink:href="#hp" filter="url(#soft)"/><text class="he" x="30" y="39">Protein Add-ons</text><text class="ha" x="370" y="40">إضافات البروتين</text>
+    <text x="200" y="80" text-anchor="middle" font-family="'Cairo','Montserrat',Arial,sans-serif" font-size="11.5" font-weight="700" fill="#1F4F4B">لكل 50غ إضافي على الوجبة  ·  Per extra 50g on your meal</text>
+    <g transform="translate(0 94)"><use xlink:href="#add"/><text class="ar" x="382" y="19">دجاج</text><text class="en" x="382" y="33">CHICKEN</text><text class="pr" x="34" y="31">5</text></g>
+    <g transform="translate(0 140)"><use xlink:href="#add"/><text class="ar" x="382" y="19">سمك فيليه</text><text class="en" x="382" y="33">FISH FILLET</text><text class="pr" x="34" y="31">6</text></g>
+    <g transform="translate(0 186)"><use xlink:href="#add"/><text class="ar" x="382" y="19">لحم</text><text class="en" x="382" y="33">BEEF</text><text class="pr" x="34" y="31">6</text></g>
+    <g transform="translate(0 232)"><use xlink:href="#add"/><text class="ar" x="382" y="19">ربيان</text><text class="en" x="382" y="33">SHRIMP</text><text class="pr" x="34" y="31">6</text></g>
+    <g transform="translate(0 278)"><use xlink:href="#add"/><text class="ar" x="382" y="19">سالمون</text><text class="en" x="382" y="33">SALMON</text><text class="pr" x="34" y="31">7</text></g>
+  </g>
 
-addEventListener('resize',()=>{
-  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
-});
-</script>
-</body>
-</html>
+  <!-- Contact card -->
+  <g transform="translate(40 970)">
+    <rect width="400" height="170" rx="22" fill="#0F2E2C"/>
+    <text x="200" y="32" text-anchor="middle" font-family="'Cairo','Montserrat',Arial,sans-serif" font-size="16" font-weight="800" fill="#FFD866">تواصل معنا  ·  Contact Us</text>
+    <g transform="translate(16 46)">
+      <rect width="368" height="34" rx="17" fill="url(#accent)"/>
+      <rect x="12" y="9" width="10" height="16" rx="2.5" fill="none" stroke="#0F2E2C" stroke-width="1.8"/>
+      <text class="ct" x="36" y="22">0567174424</text>
+    </g>
+    <g transform="translate(16 86)">
+      <rect width="368" height="34" rx="17" fill="url(#accent)"/>
+      <rect x="10" y="10" width="14" height="14" rx="4" fill="none" stroke="#0F2E2C" stroke-width="1.8"/>
+      <circle cx="17" cy="17" r="3.2" fill="none" stroke="#0F2E2C" stroke-width="1.8"/>
+      <text class="ct" x="36" y="22">@calbroksa</text>
+    </g>
+    <g transform="translate(16 126)">
+      <rect width="368" height="34" rx="17" fill="url(#accent)"/>
+      <path d="M17 25 C12 19 11 16 11 14 a6 6 0 0 1 12 0 c0 2 -1 5 -6 11z" fill="none" stroke="#0F2E2C" stroke-width="1.8"/>
+      <text class="cta" x="352" y="23">الرياض - حي الجنادرية</text>
+    </g>
+  </g>
+
+  <!-- ===== FOOTER ===== -->
+  <line x1="40" y1="1162" x2="1714" y2="1162" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.5"/>
+  <text x="877" y="1198" text-anchor="middle" font-family="'Cairo','Montserrat',Arial,sans-serif" font-size="15" font-weight="700" fill="#0F2E2C">جميع الأسعار بالريال السعودي  ·  All prices in SAR</text>
+</svg>
